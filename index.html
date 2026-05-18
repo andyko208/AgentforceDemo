@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salesforce Console - Agentforce Billing Assistant</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation Bar (Salesforce Utility Bar Style) -->
+        <header class="console-header">
+            <div class="header-left">
+                <div class="logo-container">
+                    <svg class="sf-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.5 9.5C19.5 6.46 17.04 4 14 4C12.33 4 10.84 4.74 9.83 5.92C9.07 5.33 8.12 5 7.1 5C4.84 5 3 6.84 3 9.1C3 9.23 3.01 9.36 3.03 9.49C1.84 10.42 1 11.87 1 13.5C1 16.54 3.46 19 6.5 19H17.5C20.54 19 23 16.54 23 13.5C23 11.23 21.62 9.28 19.64 8.44C19.6 8.3 19.5 8.1 19.5 8C19.5 8.5 19.5 9 19.5 9.5Z" fill="url(#logo-grad)"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="1" y1="4" x2="23" y2="19" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#00A1E0"/>
+                                <stop offset="100%" stop-color="#0176D3"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="brand-title">Salesforce Service Cloud</span>
+                </div>
+                <div class="console-tabs">
+                    <div class="tab active-tab" id="tab-acme">
+                        <span class="tab-label">Account: Acme Corp</span>
+                        <button class="tab-close-btn" disabled>&times;</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- User Profile & Governance Role Swapper -->
+                <div class="role-selector-container">
+                    <label for="role-select" class="role-label">Active User Context:</label>
+                    <select id="role-select" class="role-select">
+                        <option value="billing_specialist" selected>Billing Specialist (Authorized)</option>
+                        <option value="standard_agent">Standard Agent (Unauthorized)</option>
+                    </select>
+                </div>
+                <div class="user-badge" id="user-badge-profile">
+                    <span class="user-avatar">AK</span>
+                    <span class="user-name">Andy Ko</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Dual-Pane Layout -->
+        <main class="console-body">
+            <!-- Left Pane: Salesforce Service Console Dashboard -->
+            <section class="left-pane console-workspace" id="salesforce-record-view">
+                <div class="workspace-scrollable">
+                    <!-- Tab Content Panel -->
+                    <div class="record-page-header">
+                        <div class="record-header-left">
+                            <span class="record-type-badge">Account</span>
+                            <h1 class="record-name">Acme Corp</h1>
+                            <div class="record-badges">
+                                <span class="badge badge-success">Active Customer</span>
+                                <span class="badge badge-info">Enterprise Tier</span>
+                            </div>
+                        </div>
+                        <div class="record-header-right">
+                            <div class="metric-container">
+                                <span class="metric-label">Outstanding Balance</span>
+                                <span class="metric-value text-danger" id="account-balance">$200.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Layout for Record details & Related Lists -->
+                    <div class="record-grid">
+                        <!-- Column 1: Record Details and Statistics -->
+                        <div class="grid-col main-details">
+                            <!-- Subscription and Usage Analytics Card -->
+                            <div class="console-card usage-card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Subscription &amp; Over-Limit Usage</h2>
+                                    <span class="card-subtitle">Real-Time Data Usage Metrics</span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="usage-stat-row">
+                                        <div class="stat-box">
+                                            <span class="stat-label">API Request Limit</span>
+                                            <span class="stat-value">1,000,000</span>
+                                        </div>
+                                        <div class="stat-box">
+                                            <span class="stat-label">Actual Usage (Current Month)</span>
+                                            <span class="stat-value text-danger">1,250,000</span>
+                                        </div>
+                                        <div class="stat-box">
+                                            <span class="stat-label">Overage Count</span>
+                                            <span class="stat-value text-danger">250,000</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Visual Progress Bar -->
+                                    <div class="progress-container slds-m-top_medium">
+                                        <div class="progress-bar-label">
+                                            <span>Usage Cap Met</span>
+                                            <span class="text-danger">125% Utilized</span>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div class="progress-fill fill-overage" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                    <p class="usage-alert-text text-danger">
+                                        <strong>Overage Triggered:</strong> Account generated an overage penalty of <strong>$200.00</strong> due to automatic scaling exceeding contracted quota boundaries.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Billing Adjustments Related List Card -->
+                            <div class="console-card related-list-card">
+                                <div class="card-header flex-header">
+                                    <h2 class="card-title">Billing Adjustments Related List</h2>
+                                    <span class="badge badge-neutral" id="adjustment-count">0 Records</span>
+                                </div>
+                                <div class="card-content no-padding">
+                                    <div class="table-container">
+                                        <table class="slds-table" id="adjustments-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Adjustment ID</th>
+                                                    <th>Reason</th>
+                                                    <th>Amount</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="adjustments-tbody">
+                                                <tr id="empty-state-row">
+                                                    <td colspan="5" class="empty-state-cell">
+                                                        <div class="empty-state-text">
+                                                            No credit adjustments logged against this account.
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Sidebars, Approvals and Quick Actions -->
+                        <div class="grid-col sidebar-col">
+                            <!-- Salesforce Standard Approval Queue Card -->
+                            <div class="console-card approvals-card">
+                                <div class="card-header flex-header">
+                                    <h2 class="card-title">Salesforce Approval Queue</h2>
+                                    <span class="badge badge-warning-pulsing" id="approval-queue-count">0 Pending</span>
+                                </div>
+                                <div class="card-content" id="approvals-card-content">
+                                    <!-- Empty state -->
+                                    <div class="approval-empty-state" id="approval-empty-state">
+                                        <p>No active credit requests awaiting manager approval overrides.</p>
+                                    </div>
+                                    <!-- Dynamic cards go here -->
+                                    <div id="approvals-list-container"></div>
+                                </div>
+                            </div>
+
+                            <!-- System Account Context Info -->
+                            <div class="console-card system-info-card">
+                                <div class="card-header">
+                                    <h2 class="card-title">Account Governance Credentials</h2>
+                                </div>
+                                <div class="card-content">
+                                    <ul class="governance-list">
+                                        <li>
+                                            <span class="gov-label">Standard Delegation Limit:</span>
+                                            <span class="gov-value font-bold">$50.00 USD</span>
+                                        </li>
+                                        <li>
+                                            <span class="gov-label">Apex Custom Permission:</span>
+                                            <span class="gov-value" id="permission-badge"><span class="badge badge-success">Billing_Adjustment_Write</span></span>
+                                        </li>
+                                        <li>
+                                            <span class="gov-label">Approved By User Mode:</span>
+                                            <span class="gov-value text-success font-semibold">Enabled (insert as user)</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer: Developer Log Terminal (Observability Panel) -->
+                <footer class="console-footer">
+                    <div class="terminal-header">
+                        <div class="terminal-title">
+                            <span class="terminal-dot red-dot"></span>
+                            <span class="terminal-dot yellow-dot"></span>
+                            <span class="terminal-dot green-dot"></span>
+                            <span class="terminal-text">Salesforce Platform Core Logger &amp; Observability Console</span>
+                        </div>
+                        <button class="clear-log-btn" id="clear-logs-btn">Clear Logs</button>
+                    </div>
+                    <div class="terminal-body" id="terminal-output">
+                        <div class="log-line log-system">[SYSTEM] Platform Core Services initialized. Awaiting Agentforce connection...</div>
+                        <div class="log-line log-system">[SYSTEM] Apex Database Class "BillingAdjustmentService" compiled and enqueued.</div>
+                        <div class="log-line log-system">[SYSTEM] Custom Permission "Billing_Adjustment_Write" mapped to active user profile context: Billing Specialist.</div>
+                    </div>
+                </footer>
+            </section>
+
+            <!-- Right Pane: Agentforce Copilot / Chat UI Simulator -->
+            <section class="right-pane chat-workspace" id="agentforce-copilot-container">
+                <div class="chat-header">
+                    <div class="chat-agent-info">
+                        <div class="agent-avatar-container">
+                            <div class="agent-avatar-glow"></div>
+                            <svg class="agent-avatar-svg" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#0176D3"/>
+                                <path d="M12 6V18M6 12H18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="agent-name-details">
+                            <h3 class="agent-name">Agentforce Billing Copilot</h3>
+                            <span class="agent-status-label"><span class="pulse-indicator"></span>Ready to Assist</span>
+                        </div>
+                    </div>
+                    <div class="agent-header-actions">
+                        <button class="reset-chat-btn" id="reset-chat-btn" title="Reset Chat session">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Quick Action Command Chips (Recruiter Shortcuts) -->
+                <div class="quick-chips-container">
+                    <span class="chips-label">Demo Flow Scenarios:</span>
+                    <div class="chips-grid">
+                        <button class="quick-chip" id="chip-dispute-small" data-query="Dispute the minor $45 API overage charge.">
+                            Dispute $45 Credit (Auto-Approve)
+                        </button>
+                        <button class="quick-chip" id="chip-dispute-large" data-query="Dispute the major $120 API overage charge.">
+                            Dispute $120 Credit (Escalate)
+                        </button>
+                        <button class="quick-chip" id="chip-dispute-unauth" data-query="Apply standard overage refund of $30.">
+                            Test Security Violation (Swap to Standard Agent first)
+                        </button>
+                        <button class="quick-chip" id="chip-check-billing" data-query="Analyze our data usage limit overage statistics.">
+                            Analyze Usage History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Message Thread Container -->
+                <div class="chat-messages-container" id="chat-messages-thread">
+                    <div class="chat-message message-agent">
+                        <div class="message-bubble">
+                            Hello! I am your <strong>Agentforce Billing Assistant</strong>, enqueued securely in this Salesforce CRM session. 
+                            <br/><br/>
+                            I have real-time governed access to the custom database layer and subscription quota usage records. 
+                            How can I help you resolve a billing issue or analyze overage disputes today?
+                        </div>
+                        <span class="message-timestamp">Just Now</span>
+                    </div>
+                </div>
+
+                <!-- Thinking Spinner (Invisible by default) -->
+                <div class="chat-thinking-container" id="chat-thinking-indicator">
+                    <div class="thinking-avatar">
+                        <svg class="agent-avatar-spinner" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="#E0E0E0" stroke-width="2"/>
+                            <path d="M12 2C6.48 2 2 6.48 2 12" stroke="#0176D3" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="thinking-text-bubble">
+                        <span class="thinking-dot"></span>
+                        <span class="thinking-dot"></span>
+                        <span class="thinking-dot"></span>
+                    </div>
+                </div>
+
+                <!-- Chat Input area -->
+                <div class="chat-footer-input">
+                    <form id="chat-form" class="chat-input-form">
+                        <input 
+                            type="text" 
+                            id="chat-input-field" 
+                            class="chat-input-textbox" 
+                            placeholder="Ask about billing usage or dispute overages..." 
+                            autocomplete="off"
+                            required
+                        />
+                        <button type="submit" class="chat-submit-btn" id="chat-send-btn">
+                            <svg viewBox="0 0 24 24" fill="none" class="send-icon">
+                                <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
