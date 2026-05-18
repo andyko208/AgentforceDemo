@@ -1,0 +1,15 @@
+{
+  "orgName": "Agentforce Billing Demo Org",
+  "edition": "Developer",
+  "features": ["EinsteinGPT", "GenAIPlugin"],
+  "settings": {
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "securitySettings": {
+      "passwordPolicies": {
+        "enableSetPasswordInApi": true
+      }
+    }
+  }
+}
