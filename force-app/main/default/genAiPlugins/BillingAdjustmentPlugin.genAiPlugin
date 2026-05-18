@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>BillingAdjustmentPlugin</developerName>
+    <label>Billing &amp; Subscription Credit Actions</label>
+    <description>Provides Agentforce with automated tools to retrieve customer billing history, analyze overage charges, and request dynamic billing credits.</description>
+    <actions>
+        <name>AgentforceBillingActions</name>
+        <developerName>Process_Billing_Credit</developerName>
+        <isUserEnabled>true</isUserEnabled>
+    </actions>
+</GenAiPlugin>

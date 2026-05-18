@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Agentforce Billing Assistant" icon-name="utility:chat">
+        <div class="slds-p-around_medium chat-container">
+            <div class="chat-messages">
+                <template for:each={messages} for:item="msg">
+                    <div key={msg.id} class={msg.className}>
+                        <span class="sender">{msg.sender}:</span>
+                        <p class="text">{msg.text}</p>
+                    </div>
+                </template>
+            </div>
+            <div class="chat-input-area slds-m-top_medium">
+                <lightning-input 
+                    type="text" 
+                    variant="label-hidden" 
+                    placeholder="Ask about billing disputes..." 
+                    value={inputValue}
+                    onchange={handleInputChange}
+                    oncommit={sendMessage}>
+                </lightning-input>
+                <lightning-button 
+                    label="Send" 
+                    variant="brand" 
+                    onclick={sendMessage}
+                    class="slds-m-left_small">
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>
