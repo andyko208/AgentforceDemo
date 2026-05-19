@@ -2,7 +2,7 @@
 
 > **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build a complete, highly polished resume-grade showcase project demonstrating a governed Agentforce Billing Assistant, complete with production-ready Salesforce DX metadata in `/force-app` and an interactive Dual-Pane Salesforce Console & LWC Chat Simulator.
+**Goal:** Build a complete, highly polished production-grade proof-of-concept demonstrating a governed Agentforce Billing Assistant, complete with production-ready Salesforce DX metadata in `/force-app` and an interactive Dual-Pane Salesforce Console & LWC Chat Simulator.
 
 **Architecture:** The project divides into two layers: a raw Salesforce DX metadata structure inside `force-app/` (Apex service layer with Custom Permissions, LWC chat client, and custom objects), and a self-contained, high-fidelity web simulator at the root of the workspace that runs a reactive state machine mimicking the Salesforce platform, Salesforce Approval Flow, and Agentforce's LLM tool-calling reasoning.
 
@@ -286,7 +286,7 @@ Define the raw visual metadata that renders on a Salesforce client community por
 ---
 
 ### Task 6: The High-Fidelity Dual-Pane Salesforce Simulator
-Create a fully responsive, pixel-perfect visual dashboard. It runs completely client-side to ensure zero dependencies for recruiters, using curated premium colors, modern styling, dynamic role-based testing, and step-by-step Agentforce reasoning visualizations.
+Create a fully responsive, pixel-perfect visual dashboard. It runs completely client-side to ensure zero dependencies for portable demonstrations, using curated premium colors, modern styling, dynamic role-based testing, and step-by-step Agentforce reasoning visualizations.
 
 **Files:**
 *   Create: [index.html](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html)
@@ -347,6 +347,6 @@ Package the repository with professional installer guides, automation deployment
 
 ### Phase 6: Automation Scripts & Professional Documentation
 *   [ ] **Step 6.1:** Write [scripts/deploy.sh](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/scripts/deploy.sh) and [scripts/mock-data-seed.apex](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/scripts/mock-data-seed.apex).
-*   [ ] **Step 6.2:** Draft the detailed resume-oriented [README.md](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/README.md).
+*   [ ] **Step 6.2:** Draft the detailed enterprise-oriented [README.md](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/README.md).
 *   [ ] **Step 6.3:** Draft [PARTNER_DELIVERY_KIT.md](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/PARTNER_DELIVERY_KIT.md).
 *   [ ] **Step 6.4:** Commit final changes.

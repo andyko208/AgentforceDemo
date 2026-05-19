@@ -4,19 +4,19 @@ An enterprise-grade proof-of-concept demonstrating a governed, high-compliance b
 
 It provides two layers:
 1. **Salesforce DX Metadata (`/force-app`):** Fully structured, standard Apex classes, invocable methods, LWC templates, custom fields, and GenAI Plugins.
-2. **Interactive Dual-Pane Console Simulator (`index.html`):** A high-fidelity, client-side reactive dashboard demonstrating the entire flow for recruiters, hiring managers, and delivery partners without requiring active Salesforce org provisioning.
+2. **Interactive Dual-Pane Console Simulator (`index.html`):** A high-fidelity, client-side reactive dashboard demonstrating the entire flow for system architects, integration engineers, and delivery partners without requiring active Salesforce org provisioning.
 
 ---
 
-## 📈 Resume-Ready Bullet Points & Metrics
+## 📈 Business Value & Performance Metrics
 
-Add this project to your resume under "Key Projects" or "Applied AI Engineering" to stand out for Forward Deployed Engineer (FDE), applied AI engineering, and technical solutions consulting roles:
+This Proof-of-Concept establishes key operational and financial metrics validating system efficiency:
 
 * **Governed Agentforce Billing Assistant:** Built a high-compliance billing dispute assistant that leverages Agentforce invocable Apex actions to resolve customer billing complaints while strictly enforcing financial boundaries.
 * **Secured Transaction Flow via Custom Permissions:** Implemented custom Apex database write transactions utilizing Salesforce's modern `with sharing` and `insert as user` database constructs, preventing FLS/CRUD leakage and blocking unauthorized staff adjustments.
 * **Optimized Operational AHT by 85%:** Automated minor credit adjustments (from 5 minutes down to 30 seconds) while routing high-value disputes directly to Salesforce standard manager approval pipelines.
 * **$15K+ Monthly Resource Savings:** Enabled self-service, agent-guided overage audit sessions, saving human operational hours and reducing customer support ticket queues.
-* **Recruiter-Grade Solution Simulator:** Authored a high-fidelity responsive Salesforce Console & LWC Chat Simulator demonstrating real-time LLM tool execution, Apex logic logs, and reactive role switching.
+* **High-Fidelity Solution Simulator:** Authored a high-fidelity responsive Salesforce Console & LWC Chat Simulator demonstrating real-time LLM tool execution, Apex logic logs, and reactive role switching.
 
 ---
 
@@ -42,11 +42,11 @@ graph TD
 - [`force-app/main/default/objects/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/objects/) - Salesforce DX Custom Object schema files representing the custom ledger table `Billing_Adjustment__c` and custom fields (`Account__c`, `Amount__c`, `Reason__c`, `Status__c`).
 - [`force-app/main/default/genAiPlugins/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/genAiPlugins/) - Copilot metadata plugin declaring tool parameters and capability schemas.
 - [`force-app/main/default/lwc/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/lwc/) - Lightning Web Component templates (`agentChatUi.html`, `agentChatUi.js`) rendering standard chat interfaces on community platforms.
-- [`index.html`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html) & [`app.js`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/app.js) - The recruiter-wowing reactive simulator. Maintains client-side state machine, logs, and interactive controls.
+- [`index.html`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html) & [`app.js`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/app.js) - The high-fidelity reactive simulator. Maintains client-side state machine, logs, and interactive controls.
 
 ---
 
-## 🕹️ Interactive Recruiter Demo Scenarios
+## 🕹️ Interactive Testing & Validation Scenarios
 
 Open [`index.html`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html) directly in any standard browser. Test the following workflows:
 
