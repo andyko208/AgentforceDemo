@@ -278,9 +278,10 @@ function appendUserMessage(text) {
     const msg = document.createElement('div');
     msg.className = 'chat-message message-user';
     msg.innerHTML = `
-        <div class="message-bubble">${text}</div>
+        <div class="message-bubble"></div>
         <span class="message-timestamp">Just Now</span>
     `;
+    msg.querySelector('.message-bubble').textContent = text;
     DOM.chatMessagesThread.appendChild(msg);
     DOM.chatMessagesThread.scrollTop = DOM.chatMessagesThread.scrollHeight;
 }

@@ -1,0 +1,24 @@
+# Salesforce DX local files
+.sf/
+.sfdx/
+.local/
+.debug/
+.eslintcache
+
+# Lightning Web Components local config
+force-app/main/default/lwc/jsconfig.json
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.diff
+*.patch
