@@ -35,20 +35,20 @@ graph TD
     Limit -->|No| ApprovalFlow[Pending Approval: Enqueued in Queue]
 ```
 
-- [`force-app/main/default/classes/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/classes/) - The core server-side layer.
-  - [`BillingAdjustmentService.cls`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/classes/BillingAdjustmentService.cls): Checks Custom Permissions (`Billing_Adjustment_Write`), validates delegation limit boundaries ($50.00), and handles standard approval queues.
-  - [`AgentforceBillingActions.cls`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/classes/AgentforceBillingActions.cls): Exposes the credit service to Salesforce Copilot as an invocable Apex tool.
-  - [`BillingAdjustmentServiceTest.cls`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/classes/BillingAdjustmentServiceTest.cls): Comprehensive unit test suite proving Apex security bounds.
-- [`force-app/main/default/objects/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/objects/) - Salesforce DX Custom Object schema files representing the custom ledger table `Billing_Adjustment__c` and custom fields (`Account__c`, `Amount__c`, `Reason__c`, `Status__c`).
-- [`force-app/main/default/genAiPlugins/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/genAiPlugins/) - Copilot metadata plugin declaring tool parameters and capability schemas.
-- [`force-app/main/default/lwc/`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/force-app/main/default/lwc/) - Lightning Web Component templates (`agentChatUi.html`, `agentChatUi.js`) rendering standard chat interfaces on community platforms.
-- [`index.html`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html) & [`app.js`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/app.js) - The high-fidelity reactive simulator. Maintains client-side state machine, logs, and interactive controls.
+- [`force-app/main/default/classes/`](./force-app/main/default/classes/) - The core server-side layer.
+  - [`BillingAdjustmentService.cls`](./force-app/main/default/classes/BillingAdjustmentService.cls): Checks Custom Permissions (`Billing_Adjustment_Write`), validates delegation limit boundaries ($50.00), and handles standard approval queues.
+  - [`AgentforceBillingActions.cls`](./force-app/main/default/classes/AgentforceBillingActions.cls): Exposes the credit service to Salesforce Copilot as an invocable Apex tool.
+  - [`BillingAdjustmentServiceTest.cls`](./force-app/main/default/classes/BillingAdjustmentServiceTest.cls): Comprehensive unit test suite proving Apex security bounds.
+- [`force-app/main/default/objects/`](./force-app/main/default/objects/) - Salesforce DX Custom Object schema files representing the custom ledger table `Billing_Adjustment__c` and custom fields (`Account__c`, `Amount__c`, `Reason__c`, `Status__c`).
+- [`force-app/main/default/genAiPlugins/`](./force-app/main/default/genAiPlugins/) - Copilot metadata plugin declaring tool parameters and capability schemas.
+- [`force-app/main/default/lwc/`](./force-app/main/default/lwc/) - Lightning Web Component templates (`agentChatUi.html`, `agentChatUi.js`) rendering standard chat interfaces on community platforms.
+- [`index.html`](./index.html) & [`app.js`](./app.js) - The high-fidelity reactive simulator. Maintains client-side state machine, logs, and interactive controls.
 
 ---
 
 ## 🕹️ Interactive Testing & Validation Scenarios
 
-Open [`index.html`](file:///Users/andyko/Projects/Salesforce/AgentforceDemo/index.html) directly in any standard browser. Test the following workflows:
+Open [`index.html`](./index.html) directly in any standard browser. Test the following workflows:
 
 ### Scenario 1: Minor Dispute & Direct Delegation (Auto-Approval)
 1. Ensure the **Active User Context** dropdown in the header is set to **Billing Specialist (Authorized)**.
